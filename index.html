@@ -1018,6 +1018,24 @@
               <li>Worked with Raspberry Pi, ESP32, and LoRaWAN systems.</li>
             </ul>
           </article>
+
+          <article class="card experience-card">
+            <div class="experience-head">
+              <div class="role-wrap">
+                <div class="role-icon">S</div>
+                <div>
+                  <h3>Engineering Intern</h3>
+                  <p class="subtitle">Sorting Swans Ecosocial Private Limited</p>
+                </div>
+              </div>
+              <span class="period">Dec 2023 — Apr 2024</span>
+            </div>
+            <ul>
+              <li>Contributed to the mechanical design and assembly of a battery deposit and exchange system.</li>
+              <li>Created CAD models and assembly drawings for prototype development.</li>
+              <li>Supported fabrication, bench testing, and design iteration to improve assembly efficiency.</li>
+            </ul>
+          </article>
         </div>
       </div>
     </section>
@@ -1083,6 +1101,10 @@
       {
         name: "project cards exist",
         pass: document.querySelectorAll(".project-grid .card").length >= 6
+      },
+      {
+        name: "experience section includes Sorting Swans",
+        pass: document.body.textContent.includes("Sorting Swans")
       },
       {
         name: "all GitHub links are Raj's repositories",
