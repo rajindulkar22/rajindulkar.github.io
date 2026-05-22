@@ -1,288 +1,824 @@
-import React from "react";
-import { motion } from "framer-motion";
-import { Mail, MapPin, ArrowUpRight, Cpu, Bot, Radar, Boxes, Wrench, GraduationCap } from "lucide-react";
-import { Card, CardContent } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raj Indulkar | Robotics Portfolio</title>
+  <meta name="description" content="Robotics portfolio of Raj Indulkar, focused on ROS2, SLAM, Nav2, mobile robotics, embedded systems, and autonomous systems." />
+  <style>
+    :root {
+      --bg: #f7f4ee;
+      --paper: #ffffff;
+      --paper-soft: rgba(255, 255, 255, 0.78);
+      --ink: #0f172a;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --cyan: #0e7490;
+      --cyan-soft: #e6f7fb;
+      --dark: #0f172a;
+      --amber: #fef3c7;
+      --shadow: 0 24px 70px rgba(15, 23, 42, 0.10);
+      --radius: 28px;
+    }
 
-const skills = [
-  "ROS2", "Nav2", "MoveIt", "Gazebo", "RViz", "SLAM", "Python", "C++", "Docker", "Linux", "Computer Vision", "Raspberry Pi", "ESP32", "Pixhawk", "SolidWorks", "Fusion 360"
-];
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-const experience = [
-  {
-    role: "Research Assistant",
-    org: "University Hospital Schleswig-Holstein (UKSH)",
-    period: "Sep 2025 — Present",
-    icon: <Bot className="h-5 w-5" />,
-    bullets: [
-      "Developing a ROS2-based perception and navigation stack for mobile robots.",
-      "Implementing sensor fusion and SLAM pipelines for robust localization in dynamic clinical environments.",
-      "Validating robotic behavior in Gazebo and hardware test beds with Dockerized deployment workflows."
-    ]
-  },
-  {
-    role: "R&D Intern",
-    org: "ROBOVIS, Wildau",
-    period: "Apr 2026",
-    icon: <Wrench className="h-5 w-5" />,
-    bullets: [
-      "Designed and assembled gantry system mechanical structures.",
-      "Supported electrical panel wiring, control integration, calibration, and system testing.",
-      "Assisted in PLC-based motion control and automation integration for gantry systems."
-    ]
-  },
-  {
-    role: "Research Assistant",
-    org: "Universität zu Lübeck",
-    period: "Apr 2025 — Mar 2026",
-    icon: <Cpu className="h-5 w-5" />,
-    bullets: [
-      "Designed IoT prototypes using Raspberry Pi, ESP32, and LoRaWAN.",
-      "Built sensor data acquisition and remote telemetry systems for experimental use cases."
-    ]
-  }
-];
+    html {
+      scroll-behavior: smooth;
+    }
 
-const projects = [
-  {
-    title: "Custom Odometry & Sensor Fusion",
-    subtitle: "ROS2 Humble · Python · RViz2 · PlotJuggler",
-    description: "Built a ROS2 pipeline from scratch with a lightweight differential-drive simulation, noisy wheel encoders, simulated IMU data, dead reckoning, and a custom complementary-filter sensor fusion node to reduce integration drift.",
-    link: "https://github.com/rajindulkar22/ros2-odometry-control",
-    icon: <Radar className="h-6 w-6" />
-  },
-  {
-    title: "ROS2 SLAM & Navigation from Scratch",
-    subtitle: "TurtleBot 4 · SLAM Toolbox · Nav2 · Gazebo",
-    description: "Implemented core robotics algorithms including LiDAR processing, occupancy-grid mapping, Bresenham raycasting, Monte Carlo Localization, Nav2 integration, and frontier-based autonomous exploration.",
-    link: "https://github.com/rajindulkar22/Localization-and-Slam",
-    icon: <Bot className="h-6 w-6" />
-  },
-  {
-    title: "Hospibot Control GUI",
-    subtitle: "ROS2 Humble · Raspberry Pi · Docker · Tkinter",
-    description: "Created a Raspberry Pi-based ROS2 control framework for Hospibot with a containerized Docker backend, custom Tkinter GUI, teleoperation launcher, and autostart scripts.",
-    link: "https://github.com/rajindulkar22/Hospibot_GUI",
-    icon: <Cpu className="h-6 w-6" />
-  },
-  {
-    title: "Autonomous Quadcopter",
-    subtitle: "Pixhawk · ArduPilot · Raspberry Pi 5 · Vicon",
-    description: "Developed an autonomous drone project using ArduPilot, Python trajectory planning, DroneKit/MAVSDK concepts, Vicon indoor positioning, and spiral trajectory implementation.",
-    link: "https://github.com/rajindulkar22/Autonomous-Quadcopter",
-    icon: <Radar className="h-6 w-6" />
-  },
-  {
-    title: "OpenAMRobot Nav2 Stack",
-    subtitle: "ROS2 Jazzy · Nav2 · AMCL · SLAM Toolbox",
-    description: "Built a navigation package for an Open Mobile Robot combining SLAM mapping, AMCL localization, Nav2 planning/control, waypoint following, collision monitoring, and Docker devcontainer support.",
-    link: "https://github.com/rajindulkar22/openamrobot-nav2",
-    icon: <Bot className="h-6 w-6" />
-  },
-  {
-    title: "OpenAMRobot Simulation",
-    subtitle: "ROS2 Jazzy · Gazebo Harmonic · URDF/Xacro · LiDAR",
-    description: "Created a simulation repository for a differential-drive mobile robot with caster wheels, 2D LiDAR, URDF/SDF robot description, Gazebo worlds, ROS-Gazebo bridges, and teleoperation support.",
-    link: "https://github.com/rajindulkar22/openamrobot-simulation",
-    icon: <Boxes className="h-6 w-6" />
-  }
-];
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0 }
-};
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
-export default function RajRoboticsPortfolio() {
-  return (
-    <main className="min-h-screen bg-[#f7f4ee] text-slate-900">
-      <section className="relative overflow-hidden border-b border-slate-200 bg-gradient-to-br from-[#fffaf0] via-[#eef7f5] to-[#eef3ff]">
-        <div className="absolute -top-24 right-[-8rem] h-80 w-80 rounded-full bg-cyan-200/40 blur-3xl" />
-        <div className="absolute bottom-[-10rem] left-[-6rem] h-96 w-96 rounded-full bg-amber-200/50 blur-3xl" />
+    .container {
+      width: min(1160px, calc(100% - 40px));
+      margin: 0 auto;
+    }
 
-        <nav className="relative mx-auto flex max-w-7xl items-center justify-between px-6 py-6">
-          <div className="flex items-center gap-3">
-            <div className="grid h-10 w-10 place-items-center rounded-2xl bg-slate-900 text-white shadow-sm">
-              <Bot className="h-5 w-5" />
-            </div>
-            <div>
-              <p className="text-sm font-semibold tracking-wide">Raj Indulkar</p>
-              <p className="text-xs text-slate-500">Robotics & Autonomous Systems</p>
-            </div>
-          </div>
-          <div className="hidden items-center gap-2 md:flex">
-            <a href="#experience"><Button variant="ghost" className="rounded-full">Work</Button></a>
-            <a href="#projects"><Button variant="ghost" className="rounded-full">Projects</Button></a>
-            <a href="mailto:rajindulkar7@gmail.com"><Button className="rounded-full bg-slate-900 text-white hover:bg-slate-800">
-              Contact <ArrowUpRight className="ml-2 h-4 w-4" />
-            </Button></a>
-          </div>
-        </nav>
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+      background:
+        radial-gradient(circle at 85% 10%, rgba(125, 211, 252, 0.35), transparent 30%),
+        radial-gradient(circle at 5% 85%, rgba(253, 230, 138, 0.55), transparent 32%),
+        linear-gradient(135deg, #fffaf0 0%, #eef7f5 48%, #eef3ff 100%);
+    }
 
-        <div className="relative mx-auto grid max-w-7xl gap-10 px-6 pb-20 pt-10 lg:grid-cols-[1.05fr_0.95fr] lg:pb-28 lg:pt-16">
-          <motion.div initial="hidden" animate="visible" variants={fadeUp} transition={{ duration: 0.7 }}>
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/70 px-4 py-2 text-sm text-slate-600 shadow-sm backdrop-blur">
-              <span className="h-2 w-2 rounded-full bg-emerald-500" />
-              Robotics Master’s student · Universität zu Lübeck
-            </div>
-            <h1 className="max-w-4xl text-5xl font-semibold tracking-tight text-slate-950 md:text-7xl">
-              Building reliable robotics systems for real-world environments.
-            </h1>
-            <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-600">
-              I work across ROS2, mobile robotics, perception, SLAM, navigation, embedded systems, and hardware integration — combining software development with hands-on mechatronics experience.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a href="#projects"><Button className="rounded-full bg-slate-900 px-6 text-white hover:bg-slate-800">
-                View Projects <ArrowUpRight className="ml-2 h-4 w-4" />
-              </Button></a>
-              <Button variant="outline" className="rounded-full border-slate-300 bg-white/70 px-6">
-                Download CV
-              </Button>
-            </div>
-            <div className="mt-8 flex flex-wrap items-center gap-5 text-sm text-slate-600">
-              <span className="flex items-center gap-2"><MapPin className="h-4 w-4" /> Lübeck, Germany</span>
-              <span className="flex items-center gap-2"><Mail className="h-4 w-4" /> rajindulkar7@gmail.com</span>
-            </div>
-          </motion.div>
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 24px 0;
+    }
 
-          <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8, delay: 0.1 }} className="relative">
-            <div className="rounded-[2rem] border border-white/70 bg-white/70 p-5 shadow-2xl shadow-slate-300/40 backdrop-blur">
-              <div className="rounded-[1.5rem] bg-slate-950 p-5 text-white">
-                <div className="mb-8 flex items-center justify-between">
-                  <div>
-                    <p className="text-sm text-slate-400">System focus</p>
-                    <p className="text-xl font-semibold">Mobile Robot Stack</p>
-                  </div>
-                  <div className="rounded-2xl bg-cyan-400/15 p-3 text-cyan-200">
-                    <Radar className="h-6 w-6" />
-                  </div>
-                </div>
-                <div className="space-y-4">
-                  {["Sensor fusion", "SLAM localization", "Nav2 planning", "Gazebo validation"].map((item, index) => (
-                    <div key={item} className="rounded-2xl bg-white/10 p-4">
-                      <div className="mb-2 flex justify-between text-sm">
-                        <span>{item}</span>
-                        <span className="text-cyan-200">0{index + 1}</span>
-                      </div>
-                      <div className="h-2 rounded-full bg-white/10">
-                        <div className="h-2 rounded-full bg-cyan-200" style={{ width: `${78 + index * 5}%` }} />
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </motion.div>
-        </div>
-      </section>
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
 
-      <section id="projects" className="mx-auto max-w-7xl px-6 py-20">
-        <div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+    .brand-icon,
+    .icon-box {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 16px;
+      background: var(--dark);
+      color: white;
+      font-weight: 800;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.14);
+    }
+
+    .brand strong {
+      display: block;
+      font-size: 15px;
+    }
+
+    .brand span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .btn-dark {
+      background: var(--dark);
+      color: white;
+    }
+
+    .btn-dark:hover {
+      background: #1e293b;
+      transform: translateY(-2px);
+    }
+
+    .btn-light {
+      background: rgba(255,255,255,0.75);
+      border-color: #cbd5e1;
+    }
+
+    .btn-light:hover,
+    .nav-link:hover {
+      background: white;
+      transform: translateY(-2px);
+    }
+
+    .nav-link {
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #334155;
+      transition: 0.2s ease;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 56px;
+      align-items: center;
+      padding: 70px 0 110px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: rgba(255,255,255,0.75);
+      border: 1px solid var(--line);
+      color: #475569;
+      border-radius: 999px;
+      padding: 10px 15px;
+      font-size: 14px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      margin-bottom: 24px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      background: #10b981;
+      border-radius: 50%;
+    }
+
+    h1 {
+      max-width: 780px;
+      font-size: clamp(42px, 7vw, 76px);
+      line-height: 0.98;
+      letter-spacing: -0.055em;
+      font-weight: 850;
+      margin-bottom: 28px;
+    }
+
+    .hero-text {
+      max-width: 670px;
+      color: #475569;
+      font-size: 18px;
+      line-height: 1.8;
+    }
+
+    .hero-actions,
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-top: 28px;
+    }
+
+    .contact-row {
+      gap: 20px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .robot-card {
+      background: rgba(255,255,255,0.72);
+      border: 1px solid rgba(255,255,255,0.9);
+      border-radius: 34px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+    }
+
+    .robot-inner {
+      background: var(--dark);
+      color: white;
+      border-radius: 26px;
+      padding: 26px;
+    }
+
+    .robot-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 32px;
+    }
+
+    .eyebrow {
+      color: #94a3b8;
+      font-size: 14px;
+    }
+
+    .robot-title {
+      font-size: 22px;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+
+    .soft-icon {
+      display: grid;
+      place-items: center;
+      width: 52px;
+      height: 52px;
+      border-radius: 18px;
+      background: rgba(34, 211, 238, 0.14);
+      color: #a5f3fc;
+      font-size: 24px;
+    }
+
+    .metric {
+      background: rgba(255,255,255,0.08);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .metric-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .metric-head span:last-child {
+      color: #a5f3fc;
+    }
+
+    .bar {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.12);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: #a5f3fc;
+    }
+
+    section {
+      padding: 88px 0;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: 1fr 0.75fr;
+      align-items: end;
+      gap: 28px;
+      margin-bottom: 40px;
+    }
+
+    .label {
+      color: var(--cyan);
+      font-size: 13px;
+      font-weight: 850;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-size: clamp(32px, 4.5vw, 52px);
+      line-height: 1.08;
+      letter-spacing: -0.04em;
+      font-weight: 850;
+    }
+
+    .section-head p,
+    .section-copy {
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.82);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      transition: 0.22s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 48px rgba(15, 23, 42, 0.12);
+    }
+
+    .project-icon {
+      display: grid;
+      place-items: center;
+      width: 56px;
+      height: 56px;
+      border-radius: 20px;
+      background: var(--cyan-soft);
+      color: var(--cyan);
+      font-size: 24px;
+      margin-bottom: 22px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    h3 {
+      font-size: 23px;
+      line-height: 1.2;
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .card p {
+      color: #475569;
+    }
+
+    .github-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--cyan);
+      font-size: 14px;
+      font-weight: 850;
+      margin-top: 20px;
+    }
+
+    .github-link:hover {
+      color: #155e75;
+    }
+
+    .experience-section {
+      background: rgba(255,255,255,0.62);
+      border-top: 1px solid rgba(226,232,240,0.7);
+      border-bottom: 1px solid rgba(226,232,240,0.7);
+    }
+
+    .experience-grid {
+      display: grid;
+      grid-template-columns: 0.78fr 1.22fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 16px;
+    }
+
+    .experience-card {
+      background: #fbfaf7;
+    }
+
+    .experience-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: flex-start;
+      margin-bottom: 18px;
+    }
+
+    .role-wrap {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .period {
+      flex-shrink: 0;
+      background: white;
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 750;
+      box-shadow: 0 6px 18px rgba(15,23,42,0.06);
+    }
+
+    ul {
+      list-style: none;
+      display: grid;
+      gap: 9px;
+      color: #475569;
+    }
+
+    li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    li::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      margin-top: 10px;
+      border-radius: 50%;
+      background: var(--cyan);
+      flex-shrink: 0;
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+
+    .education-card {
+      background: var(--dark);
+      color: white;
+      box-shadow: var(--shadow);
+    }
+
+    .education-card p {
+      color: #cbd5e1;
+    }
+
+    .education-box {
+      background: rgba(255,255,255,0.08);
+      border-radius: 22px;
+      padding: 20px;
+      margin-top: 26px;
+    }
+
+    .skills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 26px;
+    }
+
+    .skill {
+      border: 1px solid var(--line);
+      background: #f7f4ee;
+      color: #334155;
+      border-radius: 999px;
+      padding: 9px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      background: rgba(255,255,255,0.75);
+      padding: 44px 0;
+    }
+
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .footer-grid h2 {
+      font-size: 28px;
+    }
+
+    .footer-grid p {
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .section-head,
+      .experience-grid,
+      .split-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .project-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero-grid {
+        padding-top: 42px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .container {
+        width: min(100% - 28px, 1160px);
+      }
+
+      nav {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .nav-links {
+        width: 100%;
+        flex-wrap: wrap;
+      }
+
+      .nav-link,
+      .btn {
+        font-size: 13px;
+        padding: 10px 13px;
+      }
+
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .experience-head,
+      .footer-grid {
+        flex-direction: column;
+      }
+
+      section {
+        padding: 68px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <nav>
+        <a class="brand" href="#top" aria-label="Raj Indulkar home">
+          <div class="brand-icon">RI</div>
           <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-cyan-700">Selected work</p>
-            <h2 className="mt-3 text-3xl font-semibold tracking-tight md:text-5xl">GitHub projects with robotics software, sensors, and simulation.</h2>
+            <strong>Raj Indulkar</strong>
+            <span>Robotics & Autonomous Systems</span>
           </div>
-          <p className="max-w-xl text-slate-600">Selected repositories from my GitHub showing ROS2 development, SLAM, Nav2, simulation, Docker workflows, drone autonomy, and Raspberry Pi-based robot control.</p>
-        </div>
+        </a>
 
-        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {projects.map((project) => (
-            <Card key={project.title} className="rounded-[2rem] border-slate-200 bg-white/100 shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
-              <CardContent className="p-6">
-                <div className="mb-6 grid h-14 w-14 place-items-center rounded-2xl bg-cyan-50 text-cyan-700">
-                  {project.icon}
-                </div>
-                <p className="text-sm font-medium text-slate-500">{project.subtitle}</p>
-                <h3 className="mt-2 text-2xl font-semibold">{project.title}</h3>
-                <p className="mt-4 leading-7 text-slate-600">{project.description}</p>
-                <a href={project.link} target="_blank" rel="noreferrer" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-cyan-700 hover:text-cyan-900">
-                  View on GitHub <ArrowUpRight className="h-4 w-4" />
-                </a>
-              </CardContent>
-            </Card>
-          ))}
+        <div class="nav-links">
+          <a class="nav-link" href="#experience">Work</a>
+          <a class="nav-link" href="#projects">Projects</a>
+          <a class="btn btn-dark" href="mailto:rajindulkar7@gmail.com">Contact ↗</a>
         </div>
-      </section>
+      </nav>
 
-      <section id="experience" className="bg-white/60 py-20">
-        <div className="mx-auto max-w-7xl px-6">
-          <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
-            <div>
-              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-cyan-700">Experience</p>
-              <h2 className="mt-3 text-3xl font-semibold tracking-tight md:text-5xl">Robotics engineering across research and industry.</h2>
-              <p className="mt-5 text-slate-600">My background combines robotics software, embedded prototyping, mechanical assembly, and automation integration.</p>
-            </div>
-            <div className="space-y-4">
-              {experience.map((item) => (
-                <Card key={`${item.role}-${item.org}`} className="rounded-[2rem] border-slate-200 bg-[#fbfaf7] shadow-sm">
-                  <CardContent className="p-6">
-                    <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
-                      <div className="flex gap-4">
-                        <div className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-slate-900 text-white">{item.icon}</div>
-                        <div>
-                          <h3 className="text-xl font-semibold">{item.role}</h3>
-                          <p className="text-slate-500">{item.org}</p>
-                        </div>
-                      </div>
-                      <span className="rounded-full bg-white px-4 py-2 text-sm text-slate-500 shadow-sm">{item.period}</span>
-                    </div>
-                    <ul className="mt-5 space-y-2 text-slate-600">
-                      {item.bullets.map((bullet) => (
-                        <li key={bullet} className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-600" />{bullet}</li>
-                      ))}
-                    </ul>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
+      <div id="top" class="hero-grid">
+        <div>
+          <div class="badge"><span class="dot"></span> Robotics Master’s student · Universität zu Lübeck</div>
+          <h1>Building reliable robotics systems for real-world environments.</h1>
+          <p class="hero-text">I work across ROS2, mobile robotics, perception, SLAM, navigation, embedded systems, and hardware integration — combining software development with hands-on mechatronics experience.</p>
+
+          <div class="hero-actions">
+            <a class="btn btn-dark" href="#projects">View Projects ↗</a>
+            <a class="btn btn-light" href="Raj%20Indulkar%20CV(1).pdf" target="_blank">Download CV</a>
+          </div>
+
+          <div class="contact-row">
+            <span>📍 Lübeck, Germany</span>
+            <span>✉️ rajindulkar7@gmail.com</span>
           </div>
         </div>
-      </section>
 
-      <section className="mx-auto max-w-7xl px-6 py-20">
-        <div className="grid gap-8 lg:grid-cols-[1fr_1fr]">
-          <Card className="rounded-[2rem] border-slate-200 bg-slate-950 text-white shadow-xl">
-            <CardContent className="p-8">
-              <GraduationCap className="mb-8 h-10 w-10 text-cyan-200" />
-              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-cyan-200">Education</p>
-              <h2 className="mt-3 text-3xl font-semibold">M.Sc. Robotics and Autonomous Systems</h2>
-              <p className="mt-4 text-slate-300">Universität zu Lübeck · Specialized in Medical Robotics</p>
-              <div className="mt-8 rounded-3xl bg-white/10 p-5">
-                <p className="font-medium">Previous studies</p>
-                <p className="mt-2 text-slate-300">B.Tech Mechatronics Engineering · Diploma in Mechanical Engineering</p>
+        <aside class="robot-card" aria-label="Mobile robot stack overview">
+          <div class="robot-inner">
+            <div class="robot-top">
+              <div>
+                <p class="eyebrow">System focus</p>
+                <p class="robot-title">Mobile Robot Stack</p>
               </div>
-            </CardContent>
-          </Card>
+              <div class="soft-icon">◎</div>
+            </div>
 
-          <Card className="rounded-[2rem] border-slate-200 bg-white/100 shadow-sm">
-            <CardContent className="p-8">
-              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-cyan-700">Technical stack</p>
-              <h2 className="mt-3 text-3xl font-semibold">Tools I use to build and test robotic systems.</h2>
-              <div className="mt-8 flex flex-wrap gap-3">
-                {skills.map((skill) => (
-                  <span key={skill} className="rounded-full border border-slate-200 bg-[#f7f4ee] px-4 py-2 text-sm text-slate-700 shadow-sm">
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-      </section>
+            <div class="metric">
+              <div class="metric-head"><span>Sensor fusion</span><span>01</span></div>
+              <div class="bar"><div class="bar-fill" style="width: 78%"></div></div>
+            </div>
+            <div class="metric">
+              <div class="metric-head"><span>SLAM localization</span><span>02</span></div>
+              <div class="bar"><div class="bar-fill" style="width: 83%"></div></div>
+            </div>
+            <div class="metric">
+              <div class="metric-head"><span>Nav2 planning</span><span>03</span></div>
+              <div class="bar"><div class="bar-fill" style="width: 88%"></div></div>
+            </div>
+            <div class="metric">
+              <div class="metric-head"><span>Gazebo validation</span><span>04</span></div>
+              <div class="bar"><div class="bar-fill" style="width: 93%"></div></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </header>
 
-      <footer className="border-t border-slate-200 bg-white/70">
-        <div className="mx-auto flex max-w-7xl flex-col gap-6 px-6 py-10 md:flex-row md:items-center md:justify-between">
+  <main>
+    <section id="projects">
+      <div class="container">
+        <div class="section-head">
           <div>
-            <h2 className="text-2xl font-semibold">Let’s build robotic systems that work beyond demos.</h2>
-            <p className="mt-2 text-slate-600">Available for robotics, autonomous systems, and R&D internship opportunities.</p>
+            <p class="label">Selected work</p>
+            <h2>GitHub projects with robotics software, sensors, and simulation.</h2>
           </div>
-          <div className="flex gap-3">
-            <a href="https://github.com/rajindulkar22" target="_blank" rel="noreferrer"><Button variant="outline" className="rounded-full bg-white">GitHub</Button></a>
-            <Button variant="outline" className="rounded-full bg-white">LinkedIn</Button>
-            <a href="mailto:rajindulkar7@gmail.com"><Button className="rounded-full bg-slate-900 text-white hover:bg-slate-800"><Mail className="mr-2 h-4 w-4" /> Email</Button></a>
-          </div>
+          <p>Selected repositories from my GitHub showing ROS2 development, SLAM, Nav2, simulation, Docker workflows, drone autonomy, and Raspberry Pi-based robot control.</p>
         </div>
-      </footer>
-    </main>
-  );
-}
+
+        <div class="project-grid">
+          <article class="card">
+            <div class="project-icon">◎</div>
+            <p class="subtitle">ROS2 Humble · Python · RViz2 · PlotJuggler</p>
+            <h3>Custom Odometry & Sensor Fusion</h3>
+            <p>Built a ROS2 pipeline from scratch with a lightweight differential-drive simulation, noisy wheel encoders, simulated IMU data, dead reckoning, and a custom complementary-filter sensor fusion node to reduce integration drift.</p>
+            <a class="github-link" href="https://github.com/rajindulkar22/ros2-odometry-control" target="_blank" rel="noreferrer">View on GitHub ↗</a>
+          </article>
+
+          <article class="card">
+            <div class="project-icon">🤖</div>
+            <p class="subtitle">TurtleBot 4 · SLAM Toolbox · Nav2 · Gazebo</p>
+            <h3>ROS2 SLAM & Navigation from Scratch</h3>
+            <p>Implemented core robotics algorithms including LiDAR processing, occupancy-grid mapping, Bresenham raycasting, Monte Carlo Localization, Nav2 integration, and frontier-based autonomous exploration.</p>
+            <a class="github-link" href="https://github.com/rajindulkar22/Localization-and-Slam" target="_blank" rel="noreferrer">View on GitHub ↗</a>
+          </article>
+
+          <article class="card">
+            <div class="project-icon">▣</div>
+            <p class="subtitle">ROS2 Humble · Raspberry Pi · Docker · Tkinter</p>
+            <h3>Hospibot Control GUI</h3>
+            <p>Created a Raspberry Pi-based ROS2 control framework for Hospibot with a containerized Docker backend, custom Tkinter GUI, teleoperation launcher, and autostart scripts.</p>
+            <a class="github-link" href="https://github.com/rajindulkar22/Hospibot_GUI" target="_blank" rel="noreferrer">View on GitHub ↗</a>
+          </article>
+
+          <article class="card">
+            <div class="project-icon">✈</div>
+            <p class="subtitle">Pixhawk · ArduPilot · Raspberry Pi 5 · Vicon</p>
+            <h3>Autonomous Quadcopter</h3>
+            <p>Developed an autonomous drone project using ArduPilot, Python trajectory planning, DroneKit/MAVSDK concepts, Vicon indoor positioning, and spiral trajectory implementation.</p>
+            <a class="github-link" href="https://github.com/rajindulkar22/Autonomous-Quadcopter" target="_blank" rel="noreferrer">View on GitHub ↗</a>
+          </article>
+
+          <article class="card">
+            <div class="project-icon">⛯</div>
+            <p class="subtitle">ROS2 Jazzy · Nav2 · AMCL · SLAM Toolbox</p>
+            <h3>OpenAMRobot Nav2 Stack</h3>
+            <p>Built a navigation package for an Open Mobile Robot combining SLAM mapping, AMCL localization, Nav2 planning/control, waypoint following, collision monitoring, and Docker devcontainer support.</p>
+            <a class="github-link" href="https://github.com/rajindulkar22/openamrobot-nav2" target="_blank" rel="noreferrer">View on GitHub ↗</a>
+          </article>
+
+          <article class="card">
+            <div class="project-icon">▦</div>
+            <p class="subtitle">ROS2 Jazzy · Gazebo Harmonic · URDF/Xacro · LiDAR</p>
+            <h3>OpenAMRobot Simulation</h3>
+            <p>Created a simulation repository for a differential-drive mobile robot with caster wheels, 2D LiDAR, URDF/SDF robot description, Gazebo worlds, ROS-Gazebo bridges, and teleoperation support.</p>
+            <a class="github-link" href="https://github.com/rajindulkar22/openamrobot-simulation" target="_blank" rel="noreferrer">View on GitHub ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="experience-section">
+      <div class="container experience-grid">
+        <div>
+          <p class="label">Experience</p>
+          <h2>Robotics engineering across research and industry.</h2>
+          <p class="section-copy" style="margin-top: 18px;">My background combines robotics software, embedded prototyping, mechanical assembly, and automation integration.</p>
+        </div>
+
+        <div class="timeline">
+          <article class="card experience-card">
+            <div class="experience-head">
+              <div class="role-wrap">
+                <div class="icon-box">R</div>
+                <div>
+                  <h3>Research Assistant</h3>
+                  <p class="subtitle">University Hospital Schleswig-Holstein (UKSH)</p>
+                </div>
+              </div>
+              <span class="period">Sep 2025 — Present</span>
+            </div>
+            <ul>
+              <li>Developing a ROS2-based perception and navigation stack for mobile robots.</li>
+              <li>Implementing sensor fusion and SLAM pipelines for robust localization in dynamic clinical environments.</li>
+              <li>Validating robotic behavior in Gazebo and hardware test beds with Dockerized deployment workflows.</li>
+            </ul>
+          </article>
+
+          <article class="card experience-card">
+            <div class="experience-head">
+              <div class="role-wrap">
+                <div class="icon-box">A</div>
+                <div>
+                  <h3>R&D Intern</h3>
+                  <p class="subtitle">ROBOVIS, Wildau</p>
+                </div>
+              </div>
+              <span class="period">Apr 2026</span>
+            </div>
+            <ul>
+              <li>Designed and assembled gantry system mechanical structures.</li>
+              <li>Supported electrical panel wiring, control integration, calibration, and system testing.</li>
+              <li>Assisted in PLC-based motion control and automation integration for gantry systems.</li>
+            </ul>
+          </article>
+
+          <article class="card experience-card">
+            <div class="experience-head">
+              <div class="role-wrap">
+                <div class="icon-box">I</div>
+                <div>
+                  <h3>Research Assistant</h3>
+                  <p class="subtitle">Universität zu Lübeck</p>
+                </div>
+              </div>
+              <span class="period">Apr 2025 — Mar 2026</span>
+            </div>
+            <ul>
+              <li>Designed IoT prototypes using Raspberry Pi, ESP32, and LoRaWAN.</li>
+              <li>Built sensor data acquisition and remote telemetry systems for experimental use cases.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container split-grid">
+        <article class="card education-card">
+          <p class="label" style="color:#a5f3fc;">Education</p>
+          <h2>M.Sc. Robotics and Autonomous Systems</h2>
+          <p style="margin-top: 16px;">Universität zu Lübeck · Specialized in Medical Robotics</p>
+          <div class="education-box">
+            <strong>Previous studies</strong>
+            <p style="margin-top: 8px;">B.Tech Mechatronics Engineering · Diploma in Mechanical Engineering</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <p class="label">Technical stack</p>
+          <h2>Tools I use to build and test robotic systems.</h2>
+          <div class="skills-wrap">
+            <span class="skill">ROS2</span>
+            <span class="skill">Nav2</span>
+            <span class="skill">MoveIt</span>
+            <span class="skill">Gazebo</span>
+            <span class="skill">RViz</span>
+            <span class="skill">SLAM</span>
+            <span class="skill">Python</span>
+            <span class="skill">C++</span>
+            <span class="skill">Docker</span>
+            <span class="skill">Linux</span>
+            <span class="skill">Computer Vision</span>
+            <span class="skill">Raspberry Pi</span>
+            <span class="skill">ESP32</span>
+            <span class="skill">Pixhawk</span>
+            <span class="skill">SolidWorks</span>
+            <span class="skill">Fusion 360</span>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <h2>Let’s build robotic systems that work beyond demos.</h2>
+        <p>Available for robotics, autonomous systems, and R&D internship opportunities.</p>
+      </div>
+      <div class="footer-actions">
+        <a class="btn btn-light" href="https://github.com/rajindulkar22" target="_blank" rel="noreferrer">GitHub</a>
+        <a class="btn btn-light" href="#">LinkedIn</a>
+        <a class="btn btn-dark" href="mailto:rajindulkar7@gmail.com">Email</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
